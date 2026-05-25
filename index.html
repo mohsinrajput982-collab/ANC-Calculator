@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Free ANC Calculator Without Bands. Calculate Absolute Neutrophil Count instantly online." />
+  
+  <title>ANC Calculator Without Bands</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:#f1f5f9;
+      color:#1e293b;
+      line-height:1.6;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    header h1{
+      font-size:38px;
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    header p{
+      color:#64748b;
+      font-size:18px;
+    }
+
+    .tool-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:start;
+    }
+
+    .card{
+      background:#fff;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .calculator-title{
+      font-size:26px;
+      margin-bottom:25px;
+      text-align:center;
+      color:#0f172a;
+    }
+
+    .input-group{
+      margin-bottom:22px;
+    }
+
+    label{
+      display:block;
+      font-weight:600;
+      margin-bottom:8px;
+      color:#334155;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      font-size:16px;
+      transition:0.2s;
+    }
+
+    input:focus{
+      outline:none;
+      border-color:#2563eb;
+      box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    .unit{
+      margin-top:6px;
+      color:#64748b;
+      font-size:13px;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:#2563eb;
+      color:white;
+      font-size:17px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    button:active{
+      transform:scale(0.98);
+    }
+
+    .result-box{
+      margin-top:25px;
+      padding:25px;
+      border-radius:14px;
+      background:#eff6ff;
+      border:1px solid #bfdbfe;
+      text-align:center;
+    }
+
+    .result-label{
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      color:#1d4ed8;
+      margin-bottom:8px;
+      font-weight:700;
+    }
+
+    .result-value{
+      font-size:34px;
+      font-weight:800;
+      color:#0f172a;
+    }
+
+    .status{
+      margin-top:15px;
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .normal{
+      color:#16a34a;
+    }
+
+    .mild{
+      color:#f59e0b;
+    }
+
+    .moderate{
+      color:#ea580c;
+    }
+
+    .severe{
+      color:#dc2626;
+    }
+
+    .info-section h2{
+      margin-bottom:15px;
+      font-size:24px;
+      color:#0f172a;
+    }
+
+    .info-section p{
+      margin-bottom:16px;
+      color:#475569;
+    }
+
+    .formula{
+      background:#f8fafc;
+      padding:18px;
+      border-radius:12px;
+      border:1px solid #e2e8f0;
+      margin:20px 0;
+      font-size:16px;
+      font-family:'Courier New', monospace;
+    }
+
+    .ranges{
+      margin-top:20px;
+    }
+
+    .ranges table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    .ranges th,
+    .ranges td{
+      padding:12px;
+      border:1px solid #e2e8f0;
+      text-align:left;
+    }
+
+    .ranges th{
+      background:#f8fafc;
+      font-weight:600;
+      color:#334155;
+    }
+
+    .ranges td{
+      color:#475569;
+    }
+
+    footer{
+      margin-top:50px;
+      text-align:center;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+      .tool-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      header h1{
+        font-size:30px;
+      }
+
+      .result-value{
+        font-size:28px;
+      }
+    }
+
+    @media(max-width:640px){
+      .container{
+        padding:20px 15px;
+      }
+
+      header h1{
+        font-size:24px;
+      }
+
+      header p{
+        font-size:16px;
+      }
+
+      .card{
+        padding:20px;
+      }
+
+      .calculator-title{
+        font-size:20px;
+      }
+
+      .info-section h2{
+        font-size:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>ANC Calculator Without Bands</h1>
+      <p>
+        Calculate Absolute Neutrophil Count instantly using WBC count and neutrophil percentage.
+      </p>
+    </header>
+
+    <div class="tool-wrapper">
+
+      <!-- Calculator -->
+      <div class="card">
+
+        <h2 class="calculator-title">ANC Calculator</h2>
+
+        <div class="input-group">
+          <label for="wbc">Total WBC Count</label>
+
+          <input 
+            type="number" 
+            id="wbc"
+            placeholder="Example: 6.0"
+            step="any"
+            min="0"
+          >
+
+          <div class="unit">
+            ×10³ cells/µL (thousand cells/microliter)
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="neutrophil">Neutrophil %</label>
+
+          <input 
+            type="number"
+            id="neutrophil"
+            placeholder="Example: 55"
+            step="any"
+            min="0"
+            max="100"
+          >
+
+          <div class="unit">
+            Percentage of total WBC
+          </div>
+        </div>
+
+        <button onclick="calculateANC()">
+          Calculate ANC
+        </button>
+
+        <div class="result-box">
+
+          <div class="result-label">
+            Absolute Neutrophil Count
+          </div>
+
+          <div class="result-value" id="result">
+            0 cells/µL
+          </div>
+
+          <div class="status" id="status">
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Information -->
+      <div class="card info-section">
+
+        <h2>What is ANC?</h2>
+
+        <p>
+          ANC (Absolute Neutrophil Count) measures the number of neutrophils
+          in the blood. It helps evaluate immune system strength and infection risk.
+        </p>
+
+        <div class="formula">
+          <strong>Formula:</strong><br><br>
+          ANC = WBC × 1000 × (Neutrophil % ÷ 100)
+        </div>
+
+        <h2>Example Calculation</h2>
+
+        <p>
+          <strong>Given:</strong><br>
+          • WBC = 6.0<br>
+          • Neutrophils = 55%
+        </p>
+
+        <p>
+          <strong>Calculation:</strong><br>
+          6.0 × 1000 × 0.55 = <strong>3,300 cells/µL</strong>
+        </p>
+
+        <div class="ranges">
+
+          <h2>ANC Reference Ranges</h2>
+
+          <table>
+
+            <tr>
+              <th>ANC Range</th>
+              <th>Interpretation</th>
+            </tr>
+
+            <tr>
+              <td>&gt; 1,500</td>
+              <td>Normal</td>
+            </tr>
+
+            <tr>
+              <td>1,000 - 1,500</td>
+              <td>Mild Neutropenia</td>
+            </tr>
+
+            <tr>
+              <td>500 - 999</td>
+              <td>Moderate Neutropenia</td>
+            </tr>
+
+            <tr>
+              <td>&lt; 500</td>
+              <td>Severe Neutropenia</td>
+            </tr>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer>
+      ANC Calculator Without Bands • Medical Education Tool
+    </footer>
+
+  </div>
+
+  <script>
+
+    function calculateANC(){
+
+      let wbc = parseFloat(
+        document.getElementById("wbc").value
+      );
+
+      let neutrophil = parseFloat(
+        document.getElementById("neutrophil").value
+      );
+
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      // Validation
+      if(
+        isNaN(wbc) ||
+        isNaN(neutrophil) ||
+        wbc < 0 ||
+        neutrophil < 0 ||
+        neutrophil > 100
+      ){
+
+        result.innerHTML = "Enter valid values";
+        result.style.color = "#dc2626";
+
+        status.innerHTML = "";
+
+        return;
+      }
+
+      // Reset style
+      result.style.color = "#0f172a";
+
+      // ANC Formula - Exact Omni Calculator Math
+      // WBC entered in thousands, so multiply by 1000 to convert to single units
+      let anc = wbc * 1000 * (neutrophil / 100);
+
+      // Round to nearest whole number
+      let finalANC = Math.round(anc);
+
+      // Display with thousands separator
+      result.innerHTML =
+        finalANC.toLocaleString() + " cells/µL";
+
+      // Clinical Interpretation
+      if(finalANC > 1500){
+
+        status.innerHTML = "✓ Normal";
+        status.className = "status normal";
+
+      }else if(finalANC >= 1000){
+
+        status.innerHTML = "⚠ Mild Neutropenia";
+        status.className = "status mild";
+
+      }else if(finalANC >= 500){
+
+        status.innerHTML = "⚠ Moderate Neutropenia";
+        status.className = "status moderate";
+
+      }else{
+
+        status.innerHTML = "⚠ Severe Neutropenia";
+        status.className = "status severe";
+
+      }
+
+    }
+
+    // Allow Enter key to calculate
+    document.addEventListener('keypress', function(event) {
+      if(event.key === 'Enter') {
+        calculateANC();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
